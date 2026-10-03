@@ -33,7 +33,7 @@ To sum up, you should put this in your ``php.ini``:
 And the **snuffleupagus rules** into the ``.rules`` files.
 
 Since the configuration format is a bit more complex than php's one,
-their is a ``sp.allow_broken_configuration`` parameter (``false`` by default),
+there is a ``sp.allow_broken_configuration`` parameter (``false`` by default),
 that can be set to ``true`` if you want PHP to carry on if your Snuffleupagus'
 configuration contains syntax errors. You'll still get a big scary message in
 your logs of course. We do **not** recommend to use it of course, but sometimes
