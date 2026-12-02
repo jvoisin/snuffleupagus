@@ -181,9 +181,9 @@ int debug_stderr;
 #endif
 
 #if PHP_VERSION_ID >= 80000
-const zend_string* eval_source_string;
+zend_string* eval_source_string;
 #else
-const zval* eval_source_string;
+zval* eval_source_string;
 #endif
 
 ZEND_END_MODULE_GLOBALS(snuffleupagus)

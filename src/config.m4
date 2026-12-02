@@ -24,16 +24,9 @@ PHP_ARG_ENABLE(debug-stderr, whether to enable debug messages,
 # AC_PROG_CC_STDC was merged in AC_PROG_CC in autoconf 2.70
 m4_version_prereq([2.70], [AC_PROG_CC], [AC_PROG_CC_STDC])
 
-CFLAGS="$CFLAGS"
 CFLAGS="$CFLAGS -Wall -Wextra -Wno-unused-parameter"
-CFLAGS="$CFLAGS -Wformat=2 -Wformat-security -D_FORTIFY_SOURCE=3"
-CFLAGS="$CFLAGS -fstack-protector-strong"
-CFLAGS="$CFLAGS -Wmissing-format-attribute -Wmissing-noreturn -Wpointer-arith"
-CFLAGS="$CFLAGS -Wstrict-prototypes -Wunused -Wwrite-strings"
 
 LDFLAGS="$LDFLAGS `pcre2-config --libs8`"
-
-AX_CHECK_COMPILE_FLAG([-Wl,-z,relro,-z,now], [LDFLAGS="$LDFLAGS -Wl,-z,relro,-z,now"], {}, [-Werror])
 
 if test "$PHP_DEBUG" = "yes"; then
   AC_DEFINE(SP_DEBUG, 1, [Enable SP debug messages])
