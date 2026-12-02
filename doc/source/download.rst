@@ -11,12 +11,6 @@ in Archlinux' community repository.
 We're also providing a `PKGBUILD <https://github.com/jvoisin/snuffleupagus/blob/master/PKGBUILD>`__
 if you want to build the package yourself.
 
-Alpine Linux
-------------
-
-We're maintaining the `package in Alpine <https://github.com/alpinelinux/aports/blob/master/testing/php7-snuffleupagus/APKBUILD>`__:
-you can simply ``apk add`` it.
-
 CloudLinux
 ----------
 
@@ -27,12 +21,15 @@ you can ``yum install alt-php*-snuffleupagus`` it.
 Debian and Ubuntu
 -----------------
 
-We're currently not providing a Debian/Ubuntu repository,
-but you can grab the latest release on `github <https://github.com/jvoisin/snuffleupagus/releases>`__,
-or build your own package by cloning the source code and typing ``make debian``.
+Snuffleupagus is `packaged in Debian <https://packages.debian.org/sid/php-snuffleupagus>`__,
+you can ``apt install php-snuffleupagus`` it.
 
-There is a `bug open <https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=894821>`__
-Debian-side to track the inclusion.
+
+Ubuntu
+------
+
+Snuffleupagus is `packaged in Ubuntu <https://launchpad.net/ubuntu/+source/snuffleupagus>`__,
+you can ``apt install php-snuffleupagus`` it.
 
 Fedora
 ------
@@ -45,6 +42,13 @@ FreeBSD
 
 Thanks to `Franco Fichtner <https://twitter.com/fitchitis>`__, Snuffleupagus is
 `packaged <https://www.freshports.org/security/snuffleupagus/>`__ in FreeBSD!
+
+OpenBSD
+-------
+
+The required dependencies can be installed via ``doas pkg_add git php autoconf gmake``.
+Note that ``gmake`` is required, as PHP's build system generates Makefiles 
+with GNU idioms.
 
 Source code
 -----------
