@@ -1,3 +1,15 @@
+snuffleupagus (0.15.0) UNRELEASED; urgency=low
+  [ jvoisin ]
+  * Add PHP8.6 support
+  * Add ZTS support
+  * Make the bundled rules ASCII-only
+  * Improve line numbers reporting
+  * Improve non-fpm support
+  * Massively improve readonly\_exec performances
+  * Fix upload\_validation triggering when disabled
+
+ -- jvoisin <julien.voisin+snuffleupagus@dustri.org>  Web, 02 Dec 2026 11:00:00 +0200
+
 snuffleupagus (0.14.0) UNRELEASED; urgency=low
   [ jvoisin ]
   * Improved compatibility with PHP 8.5,
@@ -12,6 +24,7 @@ snuffleupagus (0.14.0) UNRELEASED; urgency=low
   * Fix a truncation issue in the unserialization handling code
   * Fix half a dozen minor memory leaks
   * A bunch of code correctness/simplification/hardening changes
+
 
  -- jvoisin <julien.voisin+snuffleupagus@dustri.org>  Tue, 01 Sep 2026 14:00:00 +0200
 

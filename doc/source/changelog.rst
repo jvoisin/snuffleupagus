@@ -1,26 +1,42 @@
 Changelog
 =========
 
+0.15.0 - `Gomphotheriidae <https://github.com/jvoisin/snuffleupagus/releases/tag/v0.15.0>`__ 2026/12/02
+-------------------------------------------------------------------------------------------------------
+
+New features
+^^^^^^^^^^^^
+* Add PHP8.6 support
+* Add ZTS support
+
+Bug fixes
+^^^^^^^^^
+* Make the bundled rules ASCII-only
+* Improve line numbers reporting
+* Improve non-fpm support
+* Massively improve readonly\_exec performances
+* Fix upload\_validation triggering when disabled
+
 0.14.0 - `Blumenbach <https://github.com/jvoisin/snuffleupagus/releases/tag/v0.14.0>`__ 2026/09/01
 --------------------------------------------------------------------------------------------------
 
 Bug fixes
 ^^^^^^^^^
 * Improved compatibility with PHP 8.5, including a fix for opcache inlining bypassing return-value rules
-* Fix a ~2x slowdown caused by chained `disable_function` rules                 
-* New hardening ruleset for SPIP                                                
-* Add coverage for yet another disable_functions bypass                         
+* Fix a ~2x slowdown caused by chained `disable_function` rules
+* New hardening ruleset for SPIP
+* Add coverage for yet another disable_functions bypass
 * Fix a type confusion and a null-pointer dereference in the cookie-encryption code
-* Reduce the lifetime of cryptographic material in memory                       
-* Harden configuration parsing: reject non-ASCII characters in rules, show the  
+* Reduce the lifetime of cryptographic material in memory
+* Harden configuration parsing: reject non-ASCII characters in rules, show the
   config filename in errors, and stop parsing the config twice under
-  Apache/php-fpm reloads.                                                       
-* Fix `phpinfo()` reporting "enabled" when no configuration is loaded           
+  Apache/php-fpm reloads.
+* Fix `phpinfo()` reporting "enabled" when no configuration is loaded
 * Improve `upload_validation` robustness (fork-failure handling, correct pid waiting, strtok_r misuse)
-* Fix a truncation issue in the unserialization handling code                   
-* Fix half a dozen minor memory leaks                                           
-* A bunch of code correctness / simplification / hardening changes, and a       
-  handful of new tests                                                          
+* Fix a truncation issue in the unserialization handling code
+* Fix half a dozen minor memory leaks
+* A bunch of code correctness / simplification / hardening changes, and a
+  handful of new tests
 
 
 0.13.0 - `Elephas <https://github.com/jvoisin/snuffleupagus/releases/tag/v0.13.0>`__ 2026/01/07
@@ -89,7 +105,7 @@ New features
 ^^^^^^^^^^^^
 * Compatibility with PHP8.3
 * Add `sp.log_max_len` to limit the maximum size of the log messages
-* Add an example configuration for Xenforo 2.2.12 
+* Add an example configuration for Xenforo 2.2.12
 
 Breaking C2hanges
 ^^^^^^^^^^^^^^^^
@@ -98,7 +114,7 @@ Breaking C2hanges
 Bug fixes
 ^^^^^^^^^
 * Fix a possible NULL-byte truncation when outputting parameters in the logs
-* Make readonly_exec play nice on readonly filesystems 
+* Make readonly_exec play nice on readonly filesystems
 
 
 0.9.0 - `Elephant seal <https://github.com/jvoisin/snuffleupagus/releases/tag/v0.9.0>`__ 2023/01/03
@@ -191,18 +207,18 @@ Bug fixes
 
 Improvements
 ^^^^^^^^^^^^
-* Improve compatibility with various `libpcre` configurations/versions           
-* Modernise the code by removing usage of `strtok`                               
-* Improve the default rules' compatibility with php8                             
-* Prevent XXE in php8 as well                                                    
+* Improve compatibility with various `libpcre` configurations/versions
+* Modernise the code by removing usage of `strtok`
+* Improve the default rules' compatibility with php8
+* Prevent XXE in php8 as well
 * Improve a bit the verbosity of the logs
 * Add a rules file for php8
 
 Bug fixes
 ^^^^^^^^^
-* Prevent a possible crash during configuration reloading                        
-* Fix the default rules to catch dangerous `chmod` calls                         
-* Fixed possible memory-leaks when hooking via regular expressions               
+* Prevent a possible crash during configuration reloading
+* Fix the default rules to catch dangerous `chmod` calls
+* Fixed possible memory-leaks when hooking via regular expressions
 
 
 0.7.0 - `Los Elefantes <https://github.com/jvoisin/snuffleupagus/releases/tag/v0.7.0>`__ 2021/01/02
@@ -316,7 +332,7 @@ New features
 
 - Add the possibility to whitelist `stream
   wrappers <https://secure.php.net/manual/en/intro.stream.php>`__
-- Snuffleupagus is now using php's logging mechanisms, instead of 
+- Snuffleupagus is now using php's logging mechanisms, instead of
   outputting its log directly into the syslog.
 - PHP is now prevented from ever disabling certificate verification
   thanks to a few lines in our default configuration.
@@ -355,15 +371,15 @@ Improvements
 
 - Disable XXE and harden PRNG by default
 - Use ``SameSite`` on PHP's session cookie in the default rules
-- Relax a bit what files can be included in the default rules  
+- Relax a bit what files can be included in the default rules
 - Add the possibility to ignore files hashes when generating rules
-- The ``filename`` filter is now accepting phar paths  
+- The ``filename`` filter is now accepting phar paths
 
 Bug fixes
 ^^^^^^^^^
 
 - The harden rand_feature is not ignoring parameters anymore in function calls
-- Fix possible crashes/hangs when using php-fpm's pools  
+- Fix possible crashes/hangs when using php-fpm's pools
 - Fix an infinite loop on ``echo`` hook
 - Fix an issue with ``filename`` filter
 - Fix some documentation issues
@@ -393,7 +409,7 @@ Bug fixes
 
 - Better handling of filters for built-in functions
 - Fix various possible integer overflows
-- Fix an `annoying memory leak <https://github.com/jvoisin/snuffleupagus/issues/192#issuecomment-404538124>`__ impacting mostly `mod_php`  
+- Fix an `annoying memory leak <https://github.com/jvoisin/snuffleupagus/issues/192#issuecomment-404538124>`__ impacting mostly `mod_php`
 
 
 0.2.2 - `Elephant Moraine <https://github.com/jvoisin/snuffleupagus/releases/tag/v0.2.2>`__ 2018/04/12
