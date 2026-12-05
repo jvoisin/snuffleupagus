@@ -46,14 +46,6 @@ static zend_always_inline void zend_string_release_ex(zend_string *s, int persis
 	}
 }
 
-static zend_always_inline void zend_string_efree(zend_string *s)
-{
-	ZEND_ASSERT(!ZSTR_IS_INTERNED(s));
-	ZEND_ASSERT(GC_REFCOUNT(s) <= 1);
-	ZEND_ASSERT(!(GC_FLAGS(s) & IS_STR_PERSISTENT));
-	efree(s);
-}
-
 #endif
 
 #if PHP_VERSION_ID < 70200

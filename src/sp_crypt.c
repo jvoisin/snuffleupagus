@@ -122,7 +122,7 @@ int decrypt_zval(zval *pDest, bool simulation, zend_hash_key *hash_key) {
 
 out:
   ZEND_SECURE_ZERO(key, sizeof(key));
-  zend_string_efree(debase64);
+  zend_string_free(debase64);
   efree(decrypted);
   efree(backup);
 
