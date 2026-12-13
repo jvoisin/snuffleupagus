@@ -3,7 +3,7 @@ we're using the one from PHP.*/
 #include "php_snuffleupagus.h"
 
 static void randombytes(unsigned char *x, unsigned long long xlen) {
-  assert(SIZE_MAX >= ULLONG_MAX);  // max(size_t) > max(ull) ?
+  assert(xlen <= SIZE_MAX);  // xlen fits in size_t
   php_random_bytes(x, xlen, 1);
 }
 
