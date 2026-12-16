@@ -418,16 +418,18 @@ ZEND_API zend_op_array* sp_compile_file(zend_file_handle* file_handle,
   return opline;
 }
 
+/* zend_execute_ex is used for "user" function calls */
+void hook_execute_ex(void) {
+  if (NULL == orig_execute_ex && zend_execute_ex != sp_execute_ex) {
+    orig_execute_ex = zend_execute_ex;
+    zend_execute_ex = sp_execute_ex;
+  }
+}
+
 int hook_execute(void) {
   TSRMLS_FETCH();
 
-  if (NULL == orig_execute_ex && NULL == orig_zend_stream_open) {
-    if (zend_execute_ex != sp_execute_ex) {
-      /* zend_execute_ex is used for "user" function calls */
-      orig_execute_ex = zend_execute_ex;
-      zend_execute_ex = sp_execute_ex;
-    }
-
+  if (NULL == orig_zend_stream_open) {
     if (zend_execute_internal != sp_zend_execute_internal) {
       /* zend_execute_internal is used for "builtin" functions calls */
       orig_zend_execute_internal = zend_execute_internal;
