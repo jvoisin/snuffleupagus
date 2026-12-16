@@ -785,6 +785,10 @@ static int sp_load_config(zend_string *const new_value) {
     (SPCFG(disabled_functions) && zend_hash_num_elements(SPCFG(disabled_functions))) ||
     (SPCFG(disabled_functions_ret) && zend_hash_num_elements(SPCFG(disabled_functions_ret)));
 
+  if (sp_need_execute_ex()) {
+    hook_execute_ex();
+  }
+
   return SUCCESS;
 }
 

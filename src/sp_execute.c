@@ -418,18 +418,28 @@ ZEND_API zend_op_array* sp_compile_file(zend_file_handle* file_handle,
   return opline;
 }
 
+/* zend_execute_ex slows down every userland call, only hook it if needed. */
+bool sp_need_execute_ex(void) {
+  // SPG(hook_execute) already covers max_execution_depth
+  return SPG(hook_execute) || SPCFG(eval).blacklist || SPCFG(eval).whitelist ||
+         SPCFG(readonly_exec).enable;
+}
+
+void hook_execute_ex(void) {
+  if (NULL == orig_execute_ex && zend_execute_ex != sp_execute_ex) {
+    /* zend_execute_ex is used for "user" function calls */
+    orig_execute_ex = zend_execute_ex;
+    zend_execute_ex = sp_execute_ex;
+  }
+}
+
 int hook_execute(void) {
   TSRMLS_FETCH();
 
-  if (NULL == orig_execute_ex && NULL == orig_zend_stream_open) {
-    if (zend_execute_ex != sp_execute_ex) {
-      /* zend_execute_ex is used for "user" function calls */
-      orig_execute_ex = zend_execute_ex;
-      zend_execute_ex = sp_execute_ex;
-    }
-
+  if (NULL == orig_zend_stream_open) {
     if (zend_execute_internal != sp_zend_execute_internal) {
-      /* zend_execute_internal is used for "builtin" functions calls */
+      /* zend_execute_internal is used for "builtin" functions calls,
+       * it also prevents PHP 8.4+ from emitting frameless calls. */
       orig_zend_execute_internal = zend_execute_internal;
       zend_execute_internal = sp_zend_execute_internal;
     }
