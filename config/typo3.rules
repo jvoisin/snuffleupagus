@@ -49,5 +49,5 @@ sp.disable_function.function("QueryBuilder::setParameter").param("value").value_
 sp.disable_function.function("QueryBuilder::setParameter").param("value").value_r("information_schema").drop();
 
 # File upload
-sp.disable_function.function("move_uploaded_file").param("destination").value_r("\\.ph").drop();
-sp.disable_function.function("move_uploaded_file").param("destination").value_r("\\.ht").drop();
+sp.disable_function.function("move_uploaded_file").pos("1").value_r("\\.ph").drop();
+sp.disable_function.function("move_uploaded_file").pos("1").value_r("\\.ht").drop();

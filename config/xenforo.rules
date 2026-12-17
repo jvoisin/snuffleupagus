@@ -126,8 +126,8 @@ sp.disable_function.function("curl_setopt").param("option").value("64").drop().a
 sp.disable_function.function("curl_setopt").param("option").value("81").drop().alias("Please don't turn CURLOPT_SSL_VERIFYHOST off.");
 
 # File upload
-sp.disable_function.function("move_uploaded_file").param("destination").value_r("\\.ph").drop();
-sp.disable_function.function("move_uploaded_file").param("destination").value_r("\\.ht").drop();
+sp.disable_function.function("move_uploaded_file").pos("1").value_r("\\.ph").drop();
+sp.disable_function.function("move_uploaded_file").pos("1").value_r("\\.ht").drop();
 
 # Logging lockdown
 # -- Xenforo applies its own set of ini rules sanitization and this cannot be disabled without a hard fork
