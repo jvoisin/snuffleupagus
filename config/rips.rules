@@ -19,7 +19,7 @@ sp.disable_function.filename("/admin/wp-security-dashboard-menu.php").function("
 
 
 # PHPKit 1.6.6: Code Execution for Privileged Users <https://blog.ripstech.com/2016/phpkit-code-exection-for-privileged-users>
-sp.disable_function.filename("/pkinc/func/default.php").function("move_uploaded_file").param("destination").value_r("\\.ph\\.+$").drop();
+sp.disable_function.filename("/pkinc/func/default.php").function("move_uploaded_file").pos("1").value_r("\\.ph\\.+$").drop();
 
 
 # Coppermine 1.5.42: Second-Order Command Execution <https://blog.ripstech.com/2016/coppermine-second-order-command-execution>
