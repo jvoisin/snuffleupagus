@@ -128,6 +128,7 @@ sp.disable_function.function("curl_setopt").param("option").value("81").drop().a
 # File upload
 sp.disable_function.function("move_uploaded_file").pos("1").value_r("\\.ph").drop();
 sp.disable_function.function("move_uploaded_file").pos("1").value_r("\\.ht").drop();
+sp.disable_function.function("move_uploaded_file").pos("1").value_r("\\.inc").drop();
 
 # Logging lockdown
 # -- Xenforo applies its own set of ini rules sanitization and this cannot be disabled without a hard fork
