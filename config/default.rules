@@ -199,18 +199,9 @@ sp.disable_function.function("curl_setopt").param("value").value_r("file://").dr
 sp.disable_function.function("curl_init").param("url").value_r("file://").drop().alias("file:// protocol is disabled");
 
 # File upload
-@condition PHP_VERSION_ID >= 80000;
-sp.disable_function.function("move_uploaded_file").param("to").value_r("\\.ph").drop();
-sp.disable_function.function("move_uploaded_file").param("to").value_r("\\.ht").drop();
-@end_condition;
-@condition PHP_VERSION_ID >= 70400 && PHP_VERSION_ID < 80000;
-sp.disable_function.function("move_uploaded_file").param("new_path").value_r("\\.ph").drop();
-sp.disable_function.function("move_uploaded_file").param("new_path").value_r("\\.ht").drop();
-@end_condition;
-@condition PHP_VERSION_ID >= 70000 && PHP_VERSION_ID < 70400;
-sp.disable_function.function("move_uploaded_file").param("destination").value_r("\\.ph").drop();
-sp.disable_function.function("move_uploaded_file").param("destination").value_r("\\.ht").drop();
-@end_condition;
+sp.disable_function.function("move_uploaded_file").pos("1").value_r("\\.ph").drop();
+sp.disable_function.function("move_uploaded_file").pos("1").value_r("\\.ht").drop();
+sp.disable_function.function("move_uploaded_file").pos("1").value_r("\\.inc").drop();
 
 # Logging lockdown
 @condition PHP_VERSION_ID >= 80000;
